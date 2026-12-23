@@ -1,0 +1,62 @@
+name: npm-kurs
+
+services:
+  proxy-manager:
+    image: jc21/nginx-proxy-manager:2.17.1
+    container_name: proxy-manager
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+    ports:
+      - "80:80"                  # HTTP
+      - "443:443"                # HTTPS
+      - "127.0.0.1:81:81"        # Administrator paneli: faqat localhost
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy-network
+
+  website:
+    image: nginx:alpine
+    container_name: website
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+    volumes:
+      - ./sites/website:/usr/share/nginx/html:ro
+    networks:
+      - proxy-network
+
+  application:
+    image: nginx:alpine
+    container_name: application
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+    volumes:
+      - ./sites/application:/usr/share/nginx/html:ro
+    networks:
+      - proxy-network
+
+  admin-demo:
+    image: nginx:alpine
+    container_name: admin-demo
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Asia/Tashkent}
+    volumes:
+      - ./sites/admin-demo:/usr/share/nginx/html:ro
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    name: proxy-network
+    driver: bridge
+
+volumes:
+  npm_data:
+    name: npm_data
+  npm_letsencrypt:
+    name: npm_letsencrypt

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website - web.example.test</title>
+<meta name="description" content="Nginx Proxy Manager orqali ishlayotgan Website xizmati.">
+<style>
+:root{
+  --paper:#f5f7ff; --card:#ffffff; --ink:#151a3d; --muted:#4a5380;
+  --indigo:#3b3fd8; --indigo-deep:#25288f; --sky:#dfe8ff; --line:#cfd7f5; --ok:#0f7a4d;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(245,247,255,.55),var(--paper) 70%);pointer-events:none;z-index:-1}
+.wrap{width:min(100% - 32px,980px);margin-inline:auto}
+header.top{padding:20px 0}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 12px;font-size:.9rem;color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(15,122,77,.5);animation:pulse 2.4s ease-out 1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,122,77,.5)}100%{box-shadow:0 0 0 12px rgba(15,122,77,0)}}
+.hero{padding:clamp(32px,8vw,88px) 0 40px}
+h1{font-size:clamp(3.4rem,15vw,9rem);line-height:.95;letter-spacing:-.045em;font-weight:800;color:var(--indigo-deep)}
+.lead{margin-top:24px;max-width:56ch;font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted)}
+.lead b{color:var(--ink);font-weight:650}
+.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:8px 0 56px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.node small{display:block;color:var(--muted);font-size:.85rem}
+.node strong{display:block;font-size:1.05rem;margin-top:2px}
+.node.mid{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.node.mid small{color:#dfe3ff}
+.arrow{align-self:center;color:var(--indigo);font-size:1.4rem}
+h2{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:16px}
+.ident{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:56px}
+.ident dl{display:grid;grid-template-columns:minmax(150px,220px) 1fr}
+.ident dt,.ident dd{padding:16px 22px;border-top:1px solid var(--line)}
+.ident dt:first-of-type,.ident dd:first-of-type{border-top:0}
+.ident dt{color:var(--muted);background:var(--sky)}
+.ident dd{font-family:var(--mono);font-size:1rem;overflow-wrap:anywhere}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);margin-bottom:64px}
+.about p{color:var(--muted);max-width:60ch}
+.about p+p{margin-top:12px}
+.about ul{list-style:none;padding:0}
+.about li{padding:12px 0 12px 20px;border-top:1px solid var(--line);position:relative}
+.about li:last-child{border-bottom:1px solid var(--line)}
+.about li::before{content:"";position:absolute;left:0;top:1.35em;width:8px;height:8px;border-radius:2px;background:var(--indigo)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+@media (max-width:760px){
+  .path{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);justify-self:center}
+  .ident dl{grid-template-columns:1fr}
+  .ident dt{padding:12px 18px 4px;border-top:1px solid var(--line)}
+  .ident dd{padding:4px 18px 14px;border-top:0}
+  .ident dt:first-of-type{border-top:0}
+  .about{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="status"><span class="dot" aria-hidden="true"></span>Xizmat ishlayapti</span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Website</h1>
+    <p class="lead">Bu sahifa <b>Nginx Proxy Manager</b> orqali taqdim etilmoqda. So'rov proksi orqali o'tib, Nginx Alpine konteyneridagi <b>website</b> xizmatiga yetib keladi.</p>
+  </section>
+
+  <div class="path" role="img" aria-label="Brauzer, Nginx Proxy Manager, website konteyneri">
+    <div class="node"><small>Siz</small><strong>Brauzer</strong></div>
+    <span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node mid"><small>Proksi</small><strong>Nginx Proxy Manager</strong></div>
+    <span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node"><small>Konteyner</small><strong>website</strong></div>
+  </div>
+
+  <section aria-labelledby="id-h">
+    <h2 id="id-h">Server identifikatori</h2>
+    <div class="ident"><dl>
+      <dt>Konteyner nomi</dt><dd>website</dd>
+      <dt>Domen</dt><dd>web.example.test</dd>
+      <dt>Network</dt><dd>proxy-network</dd>
+      <dt>Veb-server</dt><dd>Nginx (Alpine)</dd>
+    </dl></div>
+  </section>
+
+  <section class="about" aria-labelledby="ab-h">
+    <div>
+      <h2 id="ab-h">Loyiha haqida</h2>
+      <p>Bu kurs loyihasi bo'lib, Nginx Proxy Manager yordamida bir nechta xizmatni alohida domenlar ostida joylashtirishni ko'rsatadi.</p>
+      <p>Website - shu xizmatlardan biri: oddiy statik sahifa, u faqat proksi orqali, umumiy Docker tarmog'ida ochiladi.</p>
+    </div>
+    <ul>
+      <li>Domen bo'yicha yo'naltirish</li>
+      <li>Xizmatlar yagona proxy-network tarmog'ida</li>
+      <li>Har bir xizmat o'z konteynerida ishlaydi</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">Website &middot; web.example.test &middot; Nginx Proxy Manager kursi</div></footer>
+</body>
+</html>

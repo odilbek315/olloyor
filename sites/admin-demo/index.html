@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Demo</title>
+<meta name="description" content="Nginx Proxy Manager kursi uchun test sahifa: admin.example.test, admin-demo konteyneri.">
+<style>
+:root{
+  --bg:#141312;
+  --panel:#1d1b19;
+  --line:#3a352e;
+  --text:#ece6da;
+  --muted:#a89f8f;
+  --amber:#ffb020;
+  --amber-dim:#7a5410;
+  --ink:#1a1204;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--mono);font-size:16px;line-height:1.65;
+  min-height:100vh;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,176,32,.035) 31px 32px);
+}
+a{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 16px}
+
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:14px 0;color:var(--muted);font-size:.875rem}
+.host{color:var(--text)}
+.host b{color:var(--amber);font-weight:600}
+
+.hero{padding:clamp(40px,9vw,96px) 0 clamp(32px,6vw,64px)}
+h1{
+  margin:0 0 20px;font-size:clamp(2.75rem,12vw,6.5rem);line-height:.95;
+  letter-spacing:-.04em;font-weight:700;color:var(--text);
+}
+h1 .cur{display:inline-block;width:.5em;height:.12em;margin-left:.08em;background:var(--amber);vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:44ch;margin:0;color:var(--muted);font-size:1.125rem}
+.lead strong{color:var(--text);font-weight:600}
+
+.notice{
+  margin:32px 0 0;padding:16px 18px;max-width:46rem;
+  border:1px solid var(--amber);border-left-width:6px;background:rgba(255,176,32,.07);
+}
+.notice p{margin:0}
+.notice p+p{margin-top:6px;color:var(--muted);font-size:.9375rem}
+.notice b{color:var(--amber)}
+
+main{padding-bottom:64px}
+.term{
+  border:1px solid var(--line);background:var(--panel);border-radius:6px;overflow:hidden;
+}
+.term-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.8125rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--amber-dim)}
+.dot.on{background:var(--amber)}
+.term dl{margin:0;padding:6px 0}
+.row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:4px 20px;padding:10px 18px;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row dt{color:var(--muted)}
+.row dd{margin:0;color:var(--text);overflow-wrap:anywhere}
+.row dd em{font-style:normal;color:var(--amber)}
+.ok{color:var(--amber)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+h2{margin:0 0 10px;font-size:1.25rem;letter-spacing:-.01em;color:var(--amber);font-weight:600}
+.grid p{margin:0;color:var(--muted);max-width:52ch}
+.grid p+p{margin-top:10px}
+code{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--text);font-size:.9em}
+
+.flow{margin-top:40px;padding:18px;border:1px dashed var(--line);border-radius:6px;overflow-x:auto}
+.flow pre{margin:0;color:var(--text);font:inherit;font-size:.9375rem;line-height:1.7;white-space:pre}
+.flow .a{color:var(--amber)}
+
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.875rem}
+
+@media (max-width:720px){
+  .row{grid-template-columns:1fr;gap:0}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  h1 .cur{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="host">admin<b>.example.test</b></span>
+    <span>kurs: Nginx Proxy Manager</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" aria-labelledby="t">
+    <h1 id="t">Admin Demo<span class="cur" aria-hidden="true"></span></h1>
+    <p class="lead">Bu <strong>test server</strong> sahifasi. Nginx Proxy Manager orqali <strong>admin.example.test</strong> domeni shu konteynerga yo'naltirilgan.</p>
+    <div class="notice" role="note">
+      <p><b>Diqqat:</b> bu demo, haqiqiy admin panel emas.</p>
+      <p>Bu yerda login formasi, sozlamalar va boshqaruv funksiyalari yo'q. Faqat proksi ishlayotganini tekshirish uchun statik sahifa.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="term">
+      <div class="term-head"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span>konteyner holati</span></div>
+      <dl>
+        <div class="row"><dt>sahifa</dt><dd>Admin Demo</dd></div>
+        <div class="row"><dt>domen</dt><dd>admin.example.test</dd></div>
+        <div class="row"><dt>konteyner</dt><dd><em>admin-demo</em></dd></div>
+        <div class="row"><dt>tarmoq (network)</dt><dd><em>proxy-network</em></dd></div>
+        <div class="row"><dt>veb-server</dt><dd>Nginx (Alpine)</dd></div>
+        <div class="row"><dt>holat</dt><dd class="ok">ishlayapti, sahifa javob berdi</dd></div>
+      </dl>
+    </div>
+
+    <div class="grid">
+      <section>
+        <h2>Alohida konteyner</h2>
+        <p>Bu sahifa o'z Docker konteyneri <code>admin-demo</code> ichida ishlaydi. Boshqa saytlardan alohida: uni to'xtatish yoki qayta ishga tushirish ularga ta'sir qilmaydi.</p>
+      </section>
+      <section>
+        <h2>Umumiy tarmoq</h2>
+        <p>Konteyner <code>proxy-network</code> tarmog'iga ulangan. Nginx Proxy Manager shu tarmoq orqali uni konteyner nomi bilan topadi.</p>
+      </section>
+    </div>
+
+    <div class="flow" aria-label="So'rov yo'li">
+<pre>brauzer  <span class="a">&gt;</span>  Nginx Proxy Manager  <span class="a">&gt;</span>  admin-demo  (proxy-network)</pre>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">Admin Demo: o'quv maqsadidagi test sahifa. Maxfiy ma'lumot yo'q.</div>
+</footer>
+</body>
+</html>

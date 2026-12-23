@@ -1,0 +1,22 @@
+# Maxfiy ma'lumotlar
+.env
+.env.*
+!.env.example
+
+# Zaxira nusxalar (sertifikat va ma'lumotlar bazasi bo'lishi mumkin)
+backups/
+*.tar.gz
+*.tgz
+
+# Sertifikat va kalitlar
+*.pem
+*.key
+letsencrypt/
+data/
+
+# Tizim va muharrir fayllari
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
